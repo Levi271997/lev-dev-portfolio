@@ -103,7 +103,7 @@ nav a:hover { color: var(--red); }
 .hero .wrap { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); gap: 48px; align-items: center; padding-block: 72px 64px; }
 .hero h1 {
   font-size: clamp(40px, 6vw, 70px); font-weight: 900; font-stretch: 118%;
-  letter-spacing: -0.035em; margin-top: 18px; text-transform: uppercase;
+  letter-spacing: -0.035em; text-transform: uppercase;
 }
 .hero h1 em { font-style: normal; color: var(--red); }
 .hero .lede { font-size: clamp(19px, 2.2vw, 23px); max-width: 30ch; margin: 24px 0 0; line-height: 1.4; }
