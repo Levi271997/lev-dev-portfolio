@@ -11,13 +11,13 @@
 
   form.addEventListener('input', function (e) {
     if (e.target.matches('[aria-invalid="true"]') && e.target.checkValidity()) mark(e.target, false);
-    if (e.target.name === 'subject') choices.classList.remove('invalid');
+    if (e.target.name === 'services') choices.classList.remove('invalid');
   });
 
   form.addEventListener('submit', function (e) {
     e.preventDefault();
     var name = form.elements.name, email = form.elements.email;
-    var picked = Array.prototype.filter.call(form.querySelectorAll('[name="subject"]'), function (c) { return c.checked; })
+    var picked = Array.prototype.filter.call(form.querySelectorAll('[name="services"]'), function (c) { return c.checked; })
       .map(function (c) { return c.value; });
 
     name.value = name.value.trim(); email.value = email.value.trim();
@@ -26,11 +26,11 @@
 
     if (!name.checkValidity()) { say('Please enter your name.', true); return name.focus(); }
     if (!email.checkValidity()) { say('Please enter a valid email address.', true); return email.focus(); }
-    if (!picked.length) { say('Please pick at least one subject.', true); return form.querySelector('[name="subject"]').focus(); }
+    if (!picked.length) { say('Please pick at least one service.', true); return form.querySelector('[name="services"]').focus(); }
     if (form.elements._honey.value) return; // bots fill the hidden field
 
     var data = {
-      name: name.value, email: email.value, subject: picked.join(', '),
+      name: name.value, email: email.value, services: picked.join(', '),
       message: form.elements.message.value.trim() || '(no message)',
       _subject: form.elements._subject.value + ': ' + picked.join(', '),
       _replyto: email.value, _template: 'table', _captcha: 'false'
