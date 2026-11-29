@@ -259,6 +259,10 @@ section.block { padding-block: 96px 0; }
 .send:disabled { opacity: .6; cursor: progress; }
 .form-status { margin: 0; font-size: 15px; color: color-mix(in srgb, var(--paper) 75%, var(--ink)); }
 .form-status.error { color: var(--red-hot); }
+.recaptcha-note { margin: 0; font-size: 12px; line-height: 1.5; color: color-mix(in srgb, var(--paper) 50%, var(--ink)); }
+.recaptcha-note a { color: color-mix(in srgb, var(--paper) 70%, var(--ink)); }
+/* Google allows hiding the floating badge as long as the note above is shown */
+.grecaptcha-badge { visibility: hidden; }
 @media (max-width: 560px) { .field-row { grid-template-columns: 1fr; } .send { flex: 1 1 100%; } }
 .socials { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; align-content: start; }
 .socials a {

@@ -1,0 +1,10 @@
+# Local secrets: never commit these
+.env
+.env.*
+!.env.example
+
+# Vercel CLI
+.vercel
+
+# Dependencies
+node_modules

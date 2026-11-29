@@ -1,10 +1,20 @@
-// Contact form: validate in the browser, then post to FormSubmit, which emails the message on
+// Contact form: validate in the browser, get a reCAPTCHA v3 token, then post to /api/contact,
+// which checks the token with Google and forwards the message to FormSubmit
 (function () {
   var form = document.getElementById('contact-form');
   if (!form) return;
   var status = document.getElementById('form-status'), btn = form.querySelector('.send');
   var choices = form.querySelector('.choices');
-  var endpoint = form.action.replace('formsubmit.co/', 'formsubmit.co/ajax/');
+  var siteKey = form.dataset.sitekey;
+
+  function getToken() {
+    return new Promise(function (resolve, reject) {
+      if (!window.grecaptcha) return reject(new Error('reCAPTCHA did not load'));
+      grecaptcha.ready(function () {
+        grecaptcha.execute(siteKey, { action: 'contact' }).then(resolve, reject);
+      });
+    });
+  }
 
   function say(msg, isError) { status.textContent = msg; status.classList.toggle('error', !!isError); }
   function mark(el, bad) { el.setAttribute('aria-invalid', bad ? 'true' : 'false'); }
@@ -30,22 +40,24 @@
     if (form.elements._honey.value) return; // bots fill the hidden field
 
     var data = {
-      name: name.value, email: email.value, services: picked.join(', '),
-      message: form.elements.message.value.trim() || '(no message)',
-      _subject: form.elements._subject.value + ' - ' + picked.join(', '),
-      _replyto: email.value, _template: 'table', _captcha: 'false'
+      name: name.value, email: email.value, services: picked,
+      message: form.elements.message.value.trim(), _honey: form.elements._honey.value
     };
 
     btn.disabled = true; btn.textContent = 'Sending…'; say('');
-    fetch(endpoint, {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
-      body: JSON.stringify(data)
-    })
-      .then(function (r) { return r.json().then(function (j) { if (!r.ok || j.success === 'false' || j.success === false) throw j; }); })
+    getToken()
+      .then(function (token) {
+        data.token = token;
+        return fetch(form.action, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+          body: JSON.stringify(data)
+        });
+      })
+      .then(function (r) { return r.json().catch(function () { return {}; }).then(function (j) { if (!r.ok || !j.success) throw j; }); })
       .then(function () { form.reset(); say('Thanks! Your message is on its way. I usually reply within 24 hours.'); })
       .catch(function (err) {
-        // FormSubmit replies with a readable message (e.g. activation needed); network errors fall back to the generic text
+        // The server replies with a readable message (spam check, FormSubmit problem); network errors fall back to the generic text
         var detail = err && !(err instanceof Error) && typeof err.message === 'string' ? err.message : '';
         say(detail || 'Something went wrong. Please try again, or message me on WhatsApp.', true);
       })
