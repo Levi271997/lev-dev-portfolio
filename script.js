@@ -65,6 +65,25 @@
   });
 })();
 
+// Back to top: appears after the first screen, scrolls up and moves focus back to the top of the page
+(function () {
+  var btn = document.getElementById('to-top');
+  if (!btn) return;
+  var shown = false;
+  function update() {
+    var show = scrollY > innerHeight * 0.8;
+    if (show !== shown) { shown = show; btn.classList.toggle('show', show); }
+  }
+  addEventListener('scroll', update, { passive: true });
+  update();
+  btn.addEventListener('click', function () {
+    var reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    scrollTo({ top: 0, behavior: reduce ? 'auto' : 'smooth' });
+    var brand = document.querySelector('.brand');
+    if (brand) brand.focus({ preventScroll: true });
+  });
+})();
+
 (function () {
   var btn = document.getElementById('menu-btn'), nav = document.getElementById('site-nav');
   function setOpen(open) {

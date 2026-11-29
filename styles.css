@@ -261,6 +261,21 @@ section.block { padding-block: 96px 0; }
 .form-status.error { color: var(--red-hot); }
 .recaptcha-note { margin: 0; font-size: 12px; line-height: 1.5; color: color-mix(in srgb, var(--paper) 50%, var(--ink)); }
 .recaptcha-note a { color: color-mix(in srgb, var(--paper) 70%, var(--ink)); }
+/* Back to top */
+.to-top {
+  position: fixed; z-index: 8; width: 52px; height: 52px; padding: 0; cursor: pointer;
+  right: max(20px, env(safe-area-inset-right, 0px)); bottom: max(20px, env(safe-area-inset-bottom, 0px));
+  display: grid; place-items: center; background: var(--red); color: var(--on-red); border: 0;
+  clip-path: polygon(0 0, 100% 0, 100% 100%, 12px 100%, 0 calc(100% - 12px));
+  opacity: 0; visibility: hidden; transform: translateY(16px);
+  transition: opacity .3s, visibility .3s, transform .4s cubic-bezier(.2,.8,.2,1), background .2s;
+}
+.to-top.show { opacity: 1; visibility: visible; transform: none; }
+.to-top:hover { background: var(--red-hot); }
+.to-top:hover svg { transform: translateY(-3px); }
+.to-top svg { width: 22px; height: 22px; transition: transform .3s cubic-bezier(.2,.8,.2,1); }
+@media (max-width: 560px) { .to-top { width: 46px; height: 46px; right: max(14px, env(safe-area-inset-right, 0px)); bottom: max(14px, env(safe-area-inset-bottom, 0px)); } }
+
 /* Google allows hiding the floating badge as long as the note above is shown */
 .grecaptcha-badge { visibility: hidden; }
 @media (max-width: 560px) { .field-row { grid-template-columns: 1fr; } .send { flex: 1 1 100%; } }
