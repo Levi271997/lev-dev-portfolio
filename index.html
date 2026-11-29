@@ -155,22 +155,58 @@
 
   <section class="contact" id="contact">
     <div class="wrap">
-      <div>
+      <div class="contact-intro">
         <span class="label">Contact</span>
         <h2>Let's build <em>yours</em></h2>
         <p class="muted">Tell me about the project. I usually reply within 24 hours.</p>
-        <div class="email">
-          <code id="email-addr">levijanmartz27@gmail.com</code>
-          <button type="button" id="copy-email">Copy email</button>
-        </div>
       </div>
+      <form class="contact-form" id="contact-form" action="https://formsubmit.co/levijanmartz27@gmail.com" method="POST" novalidate aria-labelledby="form-title">
+        <h3 class="form-title" id="form-title">Send a message so we can discuss your project</h3>
+        <input type="hidden" name="_subject" value="New project enquiry from Lev.Dev">
+        <input type="hidden" name="_template" value="table">
+        <input type="hidden" name="_captcha" value="false">
+        <input type="text" name="_honey" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
+
+        <div class="field-row">
+          <div class="field">
+            <label for="cf-name">Name</label>
+            <input id="cf-name" name="name" type="text" autocomplete="name" required>
+          </div>
+          <div class="field">
+            <label for="cf-email">Email</label>
+            <input id="cf-email" name="email" type="email" autocomplete="email" required>
+          </div>
+        </div>
+
+        <fieldset class="field">
+          <legend>Subject <small>pick one or more</small></legend>
+          <div class="choices">
+            <label><input type="checkbox" name="subject" value="Web development"><span>Web development</span></label>
+            <label><input type="checkbox" name="subject" value="SEO services"><span>SEO services</span></label>
+            <label><input type="checkbox" name="subject" value="Video editing"><span>Video editing</span></label>
+            <label><input type="checkbox" name="subject" value="Graphic design"><span>Graphic design</span></label>
+            <label><input type="checkbox" name="subject" value="Web design"><span>Web design</span></label>
+            <label><input type="checkbox" name="subject" value="App development"><span>App development</span></label>
+          </div>
+        </fieldset>
+
+        <div class="field">
+          <label for="cf-message">Additional message</label>
+          <textarea id="cf-message" name="message" rows="5"></textarea>
+        </div>
+
+        <div class="form-foot">
+          <button type="submit" class="send">Send message</button>
+          <p class="form-status" id="form-status" role="status" aria-live="polite"></p>
+        </div>
+      </form>
       <ul class="socials">
-        <li><a href="https://wa.me/639677015147" target="_blank" rel="noopener">WhatsApp <span>+63 967 701 5147</span></a></li>
-        <li><a href="https://www.linkedin.com/in/levi-martinez-4270b6365" target="_blank" rel="noopener">LinkedIn <span>levi-martinez</span></a></li>
-        <li><a href="https://github.com/Levi271997" target="_blank" rel="noopener">GitHub <span>Levi271997</span></a></li>
-        <li><a href="https://www.frontendmentor.io/profile/Levi271997" target="_blank" rel="noopener">Frontend Mentor <span>Levi271997</span></a></li>
-        <li><a href="https://codepen.io/jannex27" target="_blank" rel="noopener">CodePen <span>jannex27</span></a></li>
-        <li><a href="https://www.freecodecamp.org/fcce3131031-2fd0-4c08-92cb-429754d5d596" target="_blank" rel="noopener">freeCodeCamp <span>certified</span></a></li>
+        <li><a href="https://wa.me/639677015147" target="_blank" rel="noopener" aria-label="WhatsApp: +63 967 701 5147" title="WhatsApp: +63 967 701 5147"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg></a></li>
+        <li><a href="https://www.linkedin.com/in/levi-martinez-4270b6365" target="_blank" rel="noopener" aria-label="LinkedIn: levi-martinez" title="LinkedIn: levi-martinez"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg></a></li>
+        <li><a href="https://github.com/Levi271997" target="_blank" rel="noopener" aria-label="GitHub: Levi271997" title="GitHub: Levi271997"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg></a></li>
+        <li><a href="https://www.frontendmentor.io/profile/Levi271997" target="_blank" rel="noopener" aria-label="Frontend Mentor: Levi271997" title="Frontend Mentor: Levi271997"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12.1706 1.2719a.732.732 0 00-.7186.732v13.914a.732.732 0 00.732.732.732.732 0 00.7318-.732V2.004a.732.732 0 00-.7452-.732zm11.0741 4.1685a.7339.7339 0 00-.2764.063L16.686 8.307a.7329.7329 0 000 1.3361l6.2823 2.8134a.7378.7378 0 00.2993.0648.732.732 0 00.2973-1.401l-4.786-2.1443 4.786-2.1366a.7339.7339 0 00.3698-.9664.7339.7339 0 00-.69-.4327zm-22.499 5.032a.7316.7316 0 00-.7223.9149c1.736 6.677 7.7748 11.341 14.6822 11.341a.732.732 0 000-1.464 13.7055 13.7055 0 01-13.266-10.2449.7316.7316 0 00-.6939-.547z"/></svg></a></li>
+        <li><a href="https://codepen.io/jannex27" target="_blank" rel="noopener" aria-label="CodePen: jannex27" title="CodePen: jannex27"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M18.144 13.067v-2.134L16.55 12zm1.276 1.194a.628.628 0 01-.006.083l-.005.028-.011.053-.01.031c-.005.016-.01.031-.017.047l-.014.03a.78.78 0 01-.021.043l-.019.03a.57.57 0 01-.08.1l-.026.025a.602.602 0 01-.036.03l-.029.022-.01.008-6.782 4.522a.637.637 0 01-.708 0L4.864 14.79l-.01-.008a.599.599 0 01-.065-.052l-.026-.025-.032-.034-.021-.028a.588.588 0 01-.067-.11l-.014-.031a.644.644 0 01-.017-.047l-.01-.03c-.004-.018-.008-.036-.01-.054l-.006-.028a.628.628 0 01-.006-.083V9.739c0-.028.002-.055.006-.083l.005-.027.011-.054.01-.03a.574.574 0 01.12-.217l.031-.034.026-.025a.62.62 0 01.065-.052l.01-.008 6.782-4.521a.638.638 0 01.708 0l6.782 4.521.01.008.03.022.035.03c.01.008.017.016.026.025a.545.545 0 01.08.1l.019.03a.633.633 0 01.021.043l.014.03c.007.016.012.032.017.047l.01.031c.004.018.008.036.01.054l.006.027a.619.619 0 01.006.083zM12 0C5.373 0 0 5.372 0 12 0 18.627 5.373 24 12 24c6.628 0 12-5.372 12-12 0-6.627-5.372-12-12-12m0 10.492L9.745 12 12 13.51 14.255 12zm.638 4.124v2.975l4.996-3.33-2.232-1.493zm-6.272-.356l4.996 3.33v-2.974l-2.764-1.849zm11.268-4.52l-4.996-3.33v2.974l2.764 1.85zm-6.272-.356V6.41L6.366 9.74l2.232 1.493zm-5.506 1.549v2.134L7.45 12Z"/></svg></a></li>
+        <li><a href="https://www.freecodecamp.org/fcce3131031-2fd0-4c08-92cb-429754d5d596" target="_blank" rel="noopener" aria-label="freeCodeCamp: certified" title="freeCodeCamp: certified"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M19.885 3.906a.621.621 0 00-.354.12c-.08.08-.161.196-.161.313 0 .2.236.474.673.923 1.822 1.754 2.738 3.903 2.732 6.494-.007 2.867-.97 5.17-2.844 6.954-.394.353-.556.63-.557.867 0 .116.08.237.16.353.076.08.237.162.353.162.434 0 1.04-.512 1.833-1.509 1.542-1.89 2.24-3.978 2.279-6.824.036-2.847-.857-4.777-2.603-6.77-.63-.712-1.153-1.082-1.511-1.083zm-15.769.002c-.358 0-.882.37-1.51 1.083C.858 6.984-.035 8.914.001 11.761c.04 2.846.737 4.933 2.28 6.824.791.997 1.398 1.51 1.832 1.509a.573.573 0 00.352-.162c.08-.116.16-.237.16-.353 0-.237-.162-.514-.556-.866-1.873-1.785-2.837-4.087-2.844-6.955-.006-2.591.91-4.74 2.732-6.494.437-.449.674-.722.673-.923 0-.117-.08-.233-.161-.313a.621.621 0 00-.354-.12zm7.056.895s.655 2.081-2.649 6.727c-3.156 4.433 1.045 7.15 1.432 7.386-.281-.18-2.001-1.5.402-5.423.466-.77 1.076-1.47 1.834-3.041 0 0 .67.946.32 2.998-.523 3.101 2.271 2.214 2.314 2.257.976 1.15-.808 3.17-.917 3.233-.108.061 5.096-3.13 1.399-7.935-.253.253-.582 1.442-1.267 1.266-.684-.174 2.125-3.494-2.868-7.468zM9.955 18.916c.023.016.038.024.038.024l-.038-.024z"/></svg></a></li>
       </ul>
     </div>
   </section>

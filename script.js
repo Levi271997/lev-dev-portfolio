@@ -1,13 +1,53 @@
-document.getElementById('copy-email').addEventListener('click', function () {
-  var btn = this, text = document.getElementById('email-addr').textContent;
-  function done(msg) { btn.textContent = msg; setTimeout(function () { btn.textContent = 'Copy email'; }, 1800); }
-  function fallback() {
-    var r = document.createRange(); r.selectNodeContents(document.getElementById('email-addr'));
-    var s = window.getSelection(); s.removeAllRanges(); s.addRange(r); done('Selected');
-  }
-  try { navigator.clipboard.writeText(text).then(function () { done('Copied'); }, fallback); }
-  catch (e) { fallback(); }
-});
+// Contact form: validate in the browser, then post to FormSubmit, which emails the message on
+(function () {
+  var form = document.getElementById('contact-form');
+  if (!form) return;
+  var status = document.getElementById('form-status'), btn = form.querySelector('.send');
+  var choices = form.querySelector('.choices');
+  var endpoint = form.action.replace('formsubmit.co/', 'formsubmit.co/ajax/');
+
+  function say(msg, isError) { status.textContent = msg; status.classList.toggle('error', !!isError); }
+  function mark(el, bad) { el.setAttribute('aria-invalid', bad ? 'true' : 'false'); }
+
+  form.addEventListener('input', function (e) {
+    if (e.target.matches('[aria-invalid="true"]') && e.target.checkValidity()) mark(e.target, false);
+    if (e.target.name === 'subject') choices.classList.remove('invalid');
+  });
+
+  form.addEventListener('submit', function (e) {
+    e.preventDefault();
+    var name = form.elements.name, email = form.elements.email;
+    var picked = Array.prototype.filter.call(form.querySelectorAll('[name="subject"]'), function (c) { return c.checked; })
+      .map(function (c) { return c.value; });
+
+    name.value = name.value.trim(); email.value = email.value.trim();
+    mark(name, !name.checkValidity()); mark(email, !email.checkValidity());
+    choices.classList.toggle('invalid', !picked.length);
+
+    if (!name.checkValidity()) { say('Please enter your name.', true); return name.focus(); }
+    if (!email.checkValidity()) { say('Please enter a valid email address.', true); return email.focus(); }
+    if (!picked.length) { say('Please pick at least one subject.', true); return form.querySelector('[name="subject"]').focus(); }
+    if (form.elements._honey.value) return; // bots fill the hidden field
+
+    var data = {
+      name: name.value, email: email.value, subject: picked.join(', '),
+      message: form.elements.message.value.trim() || '(no message)',
+      _subject: form.elements._subject.value + ': ' + picked.join(', '),
+      _replyto: email.value, _template: 'table', _captcha: 'false'
+    };
+
+    btn.disabled = true; btn.textContent = 'Sending…'; say('');
+    fetch(endpoint, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+      body: JSON.stringify(data)
+    })
+      .then(function (r) { return r.json().then(function (j) { if (!r.ok || j.success === 'false' || j.success === false) throw j; }); })
+      .then(function () { form.reset(); say('Thanks! Your message is on its way. I usually reply within 24 hours.'); })
+      .catch(function () { say('Something went wrong. Please try again, or message me on WhatsApp.', true); })
+      .then(function () { btn.disabled = false; btn.textContent = 'Send message'; });
+  });
+})();
 
 (function () {
   var btn = document.getElementById('menu-btn'), nav = document.getElementById('site-nav');
@@ -51,7 +91,7 @@ document.getElementById('copy-email').addEventListener('click', function () {
     ['.svc', '', 100],
     ['.proj', 'from-left', 70],
     ['.belief .bar', 'grow', 0], ['.belief p', '', 150],
-    ['.contact .label', '', 0], ['.contact h2', 'wipe', 0], ['.contact .muted', '', 150], ['.email', '', 250],
+    ['.contact .label', '', 0], ['.contact h2', 'wipe', 0], ['.contact .muted', '', 150], ['.contact-form', '', 250],
     ['.socials li', '', 80]
   ];
 
@@ -175,7 +215,7 @@ document.getElementById('copy-email').addEventListener('click', function () {
 (function () {
   if (matchMedia('(prefers-reduced-motion: reduce)').matches || !matchMedia('(hover: hover) and (pointer: fine)').matches) return;
 
-  document.querySelectorAll('.btn, .email button').forEach(function (el) {
+  document.querySelectorAll('.btn, .send').forEach(function (el) {
     el.addEventListener('pointermove', function (e) {
       var r = el.getBoundingClientRect();
       el.style.transform = 'translate(' + (e.clientX - r.left - r.width / 2) * 0.25 + 'px,' + (e.clientY - r.top - r.height / 2) * 0.35 + 'px)';
