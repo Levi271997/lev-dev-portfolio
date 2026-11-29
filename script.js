@@ -32,7 +32,7 @@
     var data = {
       name: name.value, email: email.value, services: picked.join(', '),
       message: form.elements.message.value.trim() || '(no message)',
-      _subject: form.elements._subject.value + ': ' + picked.join(', '),
+      _subject: form.elements._subject.value + ' - ' + picked.join(', '),
       _replyto: email.value, _template: 'table', _captcha: 'false'
     };
 
