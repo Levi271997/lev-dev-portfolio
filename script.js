@@ -44,7 +44,11 @@
     })
       .then(function (r) { return r.json().then(function (j) { if (!r.ok || j.success === 'false' || j.success === false) throw j; }); })
       .then(function () { form.reset(); say('Thanks! Your message is on its way. I usually reply within 24 hours.'); })
-      .catch(function () { say('Something went wrong. Please try again, or message me on WhatsApp.', true); })
+      .catch(function (err) {
+        // FormSubmit replies with a readable message (e.g. activation needed); network errors fall back to the generic text
+        var detail = err && !(err instanceof Error) && typeof err.message === 'string' ? err.message : '';
+        say(detail || 'Something went wrong. Please try again, or message me on WhatsApp.', true);
+      })
       .then(function () { btn.disabled = false; btn.textContent = 'Send message'; });
   });
 })();
